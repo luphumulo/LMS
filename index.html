@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociologist · Mental Health LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1a2b3e;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header / branding */
+        .lms-header {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lms-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(145deg, #1a3b5e, #2c5a7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .lms-header .badge {
+            background: #e2eaf6;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e3f5c;
+            box-shadow: 0 2px 6px rgba(0,20,30,0.05);
+            font-size: 0.95rem;
+        }
+
+        .badge i {
+            margin-right: 6px;
+        }
+
+        /* module grid / cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 15px 30px -12px rgba(28, 52, 84, 0.15);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(160, 190, 220, 0.2);
+            cursor: pointer;
+            border-left: 6px solid transparent;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -14px rgba(22, 65, 102, 0.2);
+            border-left-color: #4f7aa6;
+        }
+
+        .module-card.active {
+            border-left-color: #1f5e8e;
+            background: #f8fcff;
+            box-shadow: 0 10px 25px -8px #1a3b5e30;
+        }
+
+        .module-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #16344d;
+        }
+
+        .module-card p {
+            color: #3b5775;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #68839b;
+            font-weight: 500;
+            border-top: 1px dashed #cbd6e4;
+            padding-top: 1rem;
+        }
+
+        /* main lesson + quiz panel */
+        .lesson-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 15px 30px -15px #16344d1a;
+            margin-bottom: 2rem;
+            border: 1px solid #e3ebf3;
+        }
+
+        .lesson-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-header h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #103247;
+        }
+
+        .tag {
+            background: #dde9f5;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e4b6e;
+        }
+
+        .lesson-content {
+            font-size: 1.1rem;
+            color: #1f3b50;
+            background: #f0f6fd;
+            padding: 1.8rem 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            border-left: 4px solid #7ca5c9;
+        }
+
+        /* quiz area */
+        .quiz-area {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid #d2e2f0;
+        }
+
+        .quiz-area h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f3d5a;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-block {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2ecf5;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #0b2c41;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            padding-left: 0.5rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #f6fafd;
+            padding: 0.4rem 1rem 0.4rem 0.7rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid transparent;
+            transition: 0.1s;
+        }
+        .option-item:hover {
+            background: #e3effa;
+            border-color: #a7c5e1;
+        }
+        .option-item input[type="radio"] {
+            accent-color: #26648b;
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            background: #eef3f9;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1d3c57;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .btn-primary {
+            background: #1f5680;
+            color: white;
+            box-shadow: 0 8px 16px -8px #124061;
+        }
+        .btn-primary:hover {
+            background: #13456b;
+            transform: scale(1.02);
+        }
+        .btn-secondary:hover {
+            background: #dae6f2;
+            border-color: #acc0d3;
+        }
+
+        /* results panel */
+        .results-card {
+            background: linear-gradient(145deg, #ebf3fa, white);
+            border-radius: 30px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #c7ddef;
+            margin-top: 2rem;
+        }
+
+        .results-card h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #043753;
+        }
+
+        .score-display {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: #1c4465;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            color: white;
+            margin: 1rem 0 1rem;
+            box-shadow: 0 4px 0 #0b1f2e;
+        }
+
+        .module-feedback {
+            font-size: 1.1rem;
+            color: #1e3e58;
+        }
+
+        hr {
+            border: 1px solid #c6d8eb;
+            margin: 1.5rem 0;
+        }
+
+        .footer-small {
+            margin-top: 2.5rem;
+            color: #6b87a0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- header -->
+    <div class="lms-header">
+        <h1>🧠 Sociologist · Mental Health Modules</h1>
+        <div class="badge"><i>📘</i> 3 core lessons · sociological perspective</div>
+    </div>
+
+    <!-- Module cards (static but active highlight via js) -->
+    <div class="modules-grid" id="moduleGrid">
+        <div class="module-card" data-module="0" id="mod0Card">
+            <div class="module-icon">📖</div>
+            <h3>Stigma & Society</h3>
+            <p>Goffman, labeling theory and how mental illness is socially constructed.</p>
+            <div class="meta"><span>🎯 4 questions</span><span>🔬 sociological</span></div>
+        </div>
+        <div class="module-card" data-module="1" id="mod1Card">
+            <div class="module-icon">🌍</div>
+            <h3>Social determinants</h3>
+            <p>Inequality, poverty, and structural impact on psychological distress.</p>
+            <div class="meta"><span>🎯 4 questions</span><span>📊 empirical</span></div>
+        </div>
+        <div class="module-card" data-module="2" id="mod2Card">
+            <div class="module-icon">🫂</div>
+            <h3>Social support & recovery</h3>
+            <p>Networks, community, and the role of social integration.</p>
+            <div class="meta"><span>🎯 4 questions</span><span>🤝 solidarity</span></div>
+        </div>
+    </div>
+
+    <!-- main interactive panel: shows active lesson + quiz -->
+    <div class="lesson-panel" id="lessonPanel">
+        <!-- dynamic content filled by js -->
+    </div>
+
+    <!-- results panel (initially hidden) -->
+    <div class="results-card hidden" id="resultsPanel">
+        <h3>📋 module results</h3>
+        <div id="resultMessage"></div>
+        <div class="score-display" id="scoreDisplay">0/4</div>
+        <p class="module-feedback" id="resultComment"></p>
+        <hr>
+        <button class="btn btn-secondary" id="resetResultsBtn">← Back to lessons</button>
+    </div>
+
+    <div class="footer-small">
+        ✦ learning platform for sociologists • each quiz gives instant feedback ✦
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- MODULE DATA (sociological mental health) ----------
+        const modules = [
+            {
+                title: "Stigma & Society",
+                lesson: "Erving Goffman’s ‘Stigma’ (1963) framed mental illness as a deeply discrediting attribute. From a sociological lens, mental illness is not merely a medical condition but a social label that spoils identity. Modern research shows that perceived stigma often prevents individuals from seeking help — a phenomenon known as the ‘label avoidance’ component of modified labeling theory.",
+                quiz: [
+                    {
+                        question: "According to modified labeling theory, what is a key consequence of official diagnosis?",
+                        options: [
+                            "Increased income",
+                            "Negative self-concept and social withdrawal",
+                            "Immediate access to therapy",
+                            "Biological cure"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Goffman’s concept of 'spoiled identity' refers to:",
+                        options: [
+                            "A genetic disorder",
+                            "An identity devalued due to stigma",
+                            "Loss of memory",
+                            "Class conflict"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which sociological perspective emphasizes how mental illness labels vary across cultures?",
+                        options: [
+                            "Symbolic interactionism",
+                            "Structural functionalism",
+                            "Rational choice theory",
+                            "Behaviorism"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Stigma can lead to 'why try' effect. This means:",
+                        options: [
+                            "People try harder to hide symptoms",
+                            "Individuals internalize stigma and give up life goals",
+                            "Therapists give up on patients",
+                            "Society tries to reduce prejudice"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                title: "Social determinants",
+                lesson: "Mental health follows a social gradient. Studies (Marmot, Wilkinson) show that lower socioeconomic status correlates with higher rates of depression and anxiety. Chronic stress from poverty, discrimination, and unstable housing creates cumulative strain. Sociologists analyze how structural inequalities shape vulnerability — not merely individual risk factors.",
+                quiz: [
+                    {
+                        question: "What does the 'social gradient' in mental health refer to?",
+                        options: [
+                            "Worse mental health for each step down the socioeconomic ladder",
+                            "Only the poorest have mental illness",
+                            "Genetic inheritance",
+                            "Geographic distribution"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which factor is a structural determinant of mental health?",
+                        options: [
+                            "Personality type",
+                            "Income inequality",
+                            "Brain chemistry",
+                            "Attachment style"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "The 'stress process' model in sociology emphasizes:",
+                        options: [
+                            "Only biological stressors",
+                            "How social status exposes individuals to chronic stress and resources to cope",
+                            "That stress is purely psychological",
+                            "Elimination of all stress"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which concept links low control at work to poor mental health?",
+                        options: [
+                            "Social capital",
+                            "Job strain model",
+                            "Anomie",
+                            "Labeling"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            {
+                title: "Social support & recovery",
+                lesson: "Social networks act as buffers against psychological distress. Durkheim’s classic work on suicide highlighted the protective role of integration. Contemporary sociology shows that strong ties (family, friends) and weak ties (community groups) both contribute to recovery. Social support also influences whether individuals adhere to treatment and regain a positive identity.",
+                quiz: [
+                    {
+                        question: "Durkheim’s research linked low social integration to:",
+                        options: [
+                            "Higher rates of egoistic suicide",
+                            "Economic growth",
+                            "Altruistic suicide",
+                            "Increased social cohesion"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which type of support is most consistently linked to better mental health?",
+                        options: [
+                            "Instrumental (tangible help)",
+                            "Perceived social support",
+                            "Monetary gifts only",
+                            "Formal institutional support"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Recovery capital refers to:",
+                        options: [
+                            "Financial savings for therapy",
+                            "The sum of resources (social, cultural, human) that aids recovery",
+                            "Medical insurance",
+                            "Number of hospital beds"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "A 'therapeutic community' emphasizes:",
+                        options: [
+                            "Isolation",
+                            "Drug prescription",
+                            "Peer support and democratic participation",
+                            "Electroconvulsive therapy"
+                        ],
+                        correct: 2
+                    }
+                ]
+            }
+        ];
+
+        // ----- state -----
+        let currentModuleIndex = 0;            // 0,1,2
+        let userAnswers = [[], [], []];        // each module: array of chosen indexes (default -1)
+        let quizSubmitted = [false, false, false]; // whether module quiz was submitted (shows results)
+
+        // initialize answer arrays to -1 (nothing selected)
+        function initAnswers() {
+            for (let m = 0; m < modules.length; m++) {
+                userAnswers[m] = new Array(modules[m].quiz.length).fill(-1);
+            }
+        }
+        initAnswers();
+
+        // ----- DOM elements -----
+        const moduleCards = document.querySelectorAll('.module-card');
+        const lessonPanel = document.getElementById('lessonPanel');
+        const resultsPanel = document.getElementById('resultsPanel');
+        const resetResultsBtn = document.getElementById('resetResultsBtn');
+        const moduleGrid = document.getElementById('moduleGrid');
+
+        // helper: highlight active card
+        function setActiveModule(index) {
+            moduleCards.forEach((card, i) => {
+                if (i === index) card.classList.add('active');
+                else card.classList.remove('active');
+            });
+        }
+
+        // render lesson + quiz for currentModuleIndex (also hide results panel)
+        function renderLessonView() {
+            resultsPanel.classList.add('hidden');
+            lessonPanel.classList.remove('hidden'); // ensure visible
+
+            const mod = modules[currentModuleIndex];
+            const quizHtml = mod.quiz.map((q, qIdx) => {
+                const selected = userAnswers[currentModuleIndex][qIdx];
+                // build options with radio
+                const optionsHtml = q.options.map((opt, optIdx) => {
+                    const checked = (selected === optIdx) ? 'checked' : '';
+                    return `
+                        <label class="option-item">
+                            <input type="radio" name="q_${qIdx}" value="${optIdx}" ${checked} data-qidx="${qIdx}" data-optidx="${optIdx}">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="question-block" id="qb-${qIdx}">
+                        <div class="question-text">${qIdx+1}. ${q.question}</div>
+                        <div class="options" data-qidx="${qIdx}">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // determine if this quiz was already submitted: show static or active?
+            const submitted = quizSubmitted[currentModuleIndex];
+            // if submitted, disable all radios? We'll disable via a class after render + set readonly.
+            // We'll also show "see results" instead of submit.
+            let actionButtons = '';
+            if (submitted) {
+                actionButtons = `
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="retakeQuizBtn">🔄 Retake quiz</button>
+                        <button class="btn btn-primary" id="showResultsBtn">📊 View my results</button>
+                    </div>
+                `;
+            } else {
+                actionButtons = `
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="submitQuizBtn">✅ Submit answers</button>
+                        <button class="btn btn-secondary" id="clearModuleBtn">↺ Clear choices</button>
+                    </div>
+                `;
+            }
+
+            const finalHtml = `
+                <div class="lesson-header">
+                    <h2>${mod.title}</h2>
+                    <span class="tag">module ${currentModuleIndex+1}</span>
+                </div>
+                <div class="lesson-content">${mod.lesson}</div>
+                <div class="quiz-area">
+                    <h3>📝 sociological quiz</h3>
+                    ${quizHtml}
+                    ${actionButtons}
+                </div>
+            `;
+
+            lessonPanel.innerHTML = finalHtml;
+
+            // attach radio listeners to store answers (only if not submitted? we still store but UI can change? we allow change only if not submitted; but we respect state.)
+            if (!submitted) {
+                document.querySelectorAll('.option-item input[type=radio]').forEach(radio => {
+                    radio.addEventListener('change', function(e) {
+                        const qIdx = parseInt(this.dataset.qidx);
+                        const optIdx = parseInt(this.dataset.optidx);
+                        if (!isNaN(qIdx) && !isNaN(optIdx)) {
+                            userAnswers[currentModuleIndex][qIdx] = optIdx;
+                        }
+                    });
+                });
+            } else {
+                // disable all radios because quiz already submitted
+                document.querySelectorAll('.option-item input[type=radio]').forEach(radio => {
+                    radio.disabled = true;
+                });
+            }
+
+            // attach action button listeners according to mode
+            if (!submitted) {
+                const submitBtn = document.getElementById('submitQuizBtn');
+                const clearBtn = document.getElementById('clearModuleBtn');
+                if (submitBtn) submitBtn.addEventListener('click', onSubmitQuiz);
+                if (clearBtn) clearBtn.addEventListener('click', onClearModule);
+            } else {
+                const retakeBtn = document.getElementById('retakeQuizBtn');
+                const showResultsBtn = document.getElementById('showResultsBtn');
+                if (retakeBtn) retakeBtn.addEventListener('click', onRetakeQuiz);
+                if (showResultsBtn) showResultsBtn.addEventListener('click', onShowResults);
+            }
+        }
+
+        // ---- event handlers ----
+        function onSubmitQuiz() {
+            const modIdx = currentModuleIndex;
+            const quizLen = modules[modIdx].quiz.length;
+            const answers = userAnswers[modIdx];
+
+            // check if all questions answered
+            const allAnswered = answers.every(idx => idx !== -1);
+            if (!allAnswered) {
+                alert('⚠️ Please answer all questions before submitting.');
+                return;
+            }
+
+            quizSubmitted[modIdx] = true;
+            // re-render to show results? but we want to stay in lesson view but disabled radios, and show diff buttons.
+            renderLessonView(); // now submitted view with show results button
+        }
+
+        function onClearModule() {
+            // reset answers for current module to -1
+            const modIdx = currentModuleIndex;
+            userAnswers[modIdx] = new Array(modules[modIdx].quiz.length).fill(-1);
+            renderLessonView(); // refresh with no selections
+        }
+
+        function onRetakeQuiz() {
+            const modIdx = currentModuleIndex;
+            // reset submitted flag and answers
+            quizSubmitted[modIdx] = false;
+            userAnswers[modIdx] = new Array(modules[modIdx].quiz.length).fill(-1);
+            renderLessonView();
+        }
+
+        function onShowResults() {
+            // display results panel with score for current module
+            lessonPanel.classList.add('hidden');
+            resultsPanel.classList.remove('hidden');
+
+            const modIdx = currentModuleIndex;
+            const mod = modules[modIdx];
+            const answers = userAnswers[modIdx];
+            let correctCount = 0;
+            mod.quiz.forEach((q, i) => {
+                if (answers[i] === q.correct) correctCount++;
+            });
+            const total = mod.quiz.length;
+            const percent = Math.round((correctCount/total)*100);
+
+            document.getElementById('scoreDisplay').innerText = `${correctCount}/${total}`;
+
+            let comment = '';
+            if (correctCount === total) comment = '🌟 Excellent sociological insight!';
+            else if (correctCount >= total-1) comment = '👍 very good — you grasp the key concepts.';
+            else comment = '📘 review the lesson and retake to strengthen understanding.';
+
+            document.getElementById('resultComment').innerHTML = `You answered ${correctCount} out of ${total} correctly (${percent}%). ${comment}`;
+
+            // optional module name in message
+            document.getElementById('resultMessage').innerHTML = `<span style="font-size:1.2rem; font-weight:500;">${mod.title} — results</span>`;
+        }
+
+        // reset from results back to current lesson
+        resetResultsBtn.addEventListener('click', function() {
+            renderLessonView(); // goes back to lesson panel with current module index
+        });
+
+        // module card click
+        moduleCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                const newIdx = parseInt(this.dataset.module);
+                if (!isNaN(newIdx) && newIdx !== currentModuleIndex) {
+                    currentModuleIndex = newIdx;
+                    setActiveModule(currentModuleIndex);
+                    // if results panel visible, hide it
+                    if (!resultsPanel.classList.contains('hidden')) {
+                        resultsPanel.classList.add('hidden');
+                        lessonPanel.classList.remove('hidden');
+                    }
+                    renderLessonView();
+                } else if (newIdx === currentModuleIndex) {
+                    // if same module, maybe just ensure lesson visible
+                    if (!resultsPanel.classList.contains('hidden')) {
+                        resultsPanel.classList.add('hidden');
+                        lessonPanel.classList.remove('hidden');
+                    }
+                    renderLessonView(); // refresh anyway
+                }
+            });
+        });
+
+        // initialize: set first module active and render
+        setActiveModule(0);
+        renderLessonView();
+
+        // ensure results reset button does not conflict
+    })();
+</script>
+</body>
+</html>
